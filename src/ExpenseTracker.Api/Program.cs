@@ -1,16 +1,26 @@
-using ExpenseTracker.Infrastructure.Data;
-using Microsoft.EntityFrameworkCore;
+using ExpenseTracker.Api.Filters;
+using ExpenseTracker.Api.Middleware;
 using ExpenseTracker.Application.Interfaces.Repositories;
-using ExpenseTracker.Infrastructure.Repositories;
 using ExpenseTracker.Application.Interfaces.Services;
 using ExpenseTracker.Application.Services;
-using ExpenseTracker.Api.Middleware;
+using ExpenseTracker.Application.Validators;
+using ExpenseTracker.Infrastructure.Data;
+using ExpenseTracker.Infrastructure.Repositories;
+using FluentValidation;
+using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 
-builder.Services.AddControllers();
+builder.Services.AddControllers(options =>
+{
+    options.Filters.Add<ValidationFilter>();
+});
+
+builder.Services.AddScoped<ValidationFilter>();
+
+builder.Services.AddValidatorsFromAssemblyContaining<CreateCategoryValidator>();
 
 builder.Services.AddDbContext<ExpenseTrackerDbContext>(options =>
 {
