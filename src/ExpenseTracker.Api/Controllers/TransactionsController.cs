@@ -100,4 +100,18 @@ public class TransactionsController : ControllerBase
 
         return NoContent();
     }
+
+    [HttpGet("summary")]
+    public async Task<IActionResult> GetMonthlySummary(
+    [FromQuery] int month,
+    [FromQuery] int year,
+    CancellationToken cancellationToken)
+    {
+        var summary = await _transactionService.GetMonthlySummaryAsync(
+            month,
+            year,
+            cancellationToken);
+
+        return Ok(summary);
+    }
 }

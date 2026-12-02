@@ -199,4 +199,29 @@ public class TransactionService : ITransactionService
             CategoryName = transaction.Category.Name
         };
     }
+
+    public async Task<MonthlySummaryDto> GetMonthlySummaryAsync(
+     int month,
+     int year,
+     CancellationToken cancellationToken = default)
+    {
+        if (month is < 1 or > 12)
+            throw new ArgumentException("Month must be between 1 and 12.");
+
+        if (year is < 1 or > 9999)
+            throw new ArgumentException("Year must be between 1 and 9999.");
+
+        var totals = await _transactionRepository.GetMonthlyTotalsAsync(
+            month,
+            year,
+            cancellationToken);
+
+        return new MonthlySummaryDto
+        {
+            Month = month,
+            Year = year,
+            Income = totals.Income,
+            Expense = totals.Expense
+        };
+    }
 }

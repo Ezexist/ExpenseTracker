@@ -32,4 +32,9 @@ public interface ITransactionService
     Task<bool> DeleteAsync(
         int id,
         CancellationToken cancellationToken = default);
+
+    Task<MonthlySummaryDto> GetMonthlySummaryAsync(
+    int month,
+    int year,
+    CancellationToken cancellationToken = default);
 }
