@@ -25,4 +25,8 @@
     <ProjectReference Include="..\..\src\ExpenseTracker.Infrastructure\ExpenseTracker.Infrastructure.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="1\" />
+  </ItemGroup>
+
 </Project>

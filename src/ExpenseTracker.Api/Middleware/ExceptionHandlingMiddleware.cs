@@ -1,9 +1,10 @@
 ﻿
-using System.Net;
-using System.Text.Json;
 using ExpenseTracker.Api;
+using ExpenseTracker.Application.Exceptions;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using System.Net;
+using System.Text.Json;
 
 namespace ExpenseTracker.Api.Middleware;
 
@@ -51,6 +52,30 @@ public class ExceptionHandlingMiddleware
                 StatusCodes.Status409Conflict,
                 "Conflict",
                 "The request conflicts with existing data.");
+        }
+        catch (NotFoundException ex)
+        {
+            await WriteProblemAsync(
+                context,
+                StatusCodes.Status404NotFound,
+                "Not Found",
+                ex.Message);
+        }
+        catch (ConflictException ex)
+        {
+            await WriteProblemAsync(
+                context,
+                StatusCodes.Status409Conflict,
+                "Conflict",
+                ex.Message);
+        }
+        catch (ValidationException ex)
+        {
+            await WriteProblemAsync(
+                context,
+                StatusCodes.Status400BadRequest,
+                "Bad Request",
+                ex.Message);
         }
         catch (Exception ex)
         {
