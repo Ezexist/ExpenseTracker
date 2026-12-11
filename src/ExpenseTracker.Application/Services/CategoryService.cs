@@ -3,6 +3,8 @@ using ExpenseTracker.Application.DTOs.Categories;
 using ExpenseTracker.Application.Interfaces.Repositories;
 using ExpenseTracker.Application.Interfaces.Services;
 using ExpenseTracker.Domain.Entities;
+using ExpenseTracker.Application.Exceptions;
+
 
 namespace ExpenseTracker.Application.Services;
 
@@ -42,7 +44,7 @@ public class CategoryService : ICategoryService
         var name = dto.Name.Trim();
 
         if (string.IsNullOrWhiteSpace(name))
-            throw new ArgumentException("Category name cannot be empty.");
+            throw new ValidationException("Category name cannot be empty.");
 
         var exists = await _categoryRepository.ExistsAsync(
             name,
@@ -50,7 +52,7 @@ public class CategoryService : ICategoryService
             cancellationToken: cancellationToken);
 
         if (exists)
-            throw new InvalidOperationException(
+            throw new ConflictException(
                 "A category with the same name and type already exists.");
 
         var category = new Category
@@ -81,7 +83,7 @@ public class CategoryService : ICategoryService
         var name = dto.Name.Trim();
 
         if (string.IsNullOrWhiteSpace(name))
-            throw new ArgumentException("Category name cannot be empty.");
+            throw new ValidationException("Category name cannot be empty.");
 
         var exists = await _categoryRepository.ExistsAsync(
             name,
@@ -90,7 +92,7 @@ public class CategoryService : ICategoryService
             cancellationToken: cancellationToken);
 
         if (exists)
-            throw new InvalidOperationException(
+            throw new ConflictException(
                 "A category with the same name and type already exists.");
 
         category.Name = name;
@@ -119,7 +121,7 @@ public class CategoryService : ICategoryService
             cancellationToken);
 
         if (hasTransactions)
-            throw new InvalidOperationException(
+            throw new ConflictException(
                 "Cannot delete a category that has transactions.");
 
         var hasBudgets = await _categoryRepository.HasBudgetsAsync(
@@ -127,7 +129,7 @@ public class CategoryService : ICategoryService
             cancellationToken);
 
         if (hasBudgets)
-            throw new InvalidOperationException(
+            throw new ConflictException(
                 "Cannot delete a category that has budgets.");
 
         await _categoryRepository.DeleteAsync(

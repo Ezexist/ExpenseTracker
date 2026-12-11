@@ -1,5 +1,6 @@
 ﻿
 using ExpenseTracker.Application.DTOs.Budgets;
+using ExpenseTracker.Application.Exceptions;
 using ExpenseTracker.Application.Interfaces.Repositories;
 using ExpenseTracker.Application.Interfaces.Services;
 using ExpenseTracker.Domain.Entities;
@@ -90,7 +91,7 @@ public class BudgetService : IBudgetService
             cancellationToken: cancellationToken);
 
         if (exists)
-            throw new InvalidOperationException(
+            throw new ConflictException(
                 "A budget for this category and period already exists.");
 
         var budget = new Budget
@@ -194,10 +195,10 @@ public class BudgetService : IBudgetService
             cancellationToken);
 
         if (category is null)
-            throw new InvalidOperationException("Category not found.");
+            throw new NotFoundException("Category not found.");
 
         if (category.Type != TransactionType.Expense)
-            throw new InvalidOperationException(
+            throw new ValidationException(
                 "Budgets can only be assigned to expense categories.");
 
         return category;
@@ -209,26 +210,26 @@ public class BudgetService : IBudgetService
         int year)
     {
         if (amount <= 0)
-            throw new ArgumentException(
+            throw new ValidationException(
                 "Budget amount must be greater than zero.");
 
         if (month < 1 || month > 12)
-            throw new ArgumentException(
+            throw new ValidationException(
                 "Month must be between 1 and 12.");
 
         if (year < 1 || year > 9999)
-            throw new ArgumentException(
+            throw new ValidationException(
                 "Year must be between 1 and 9999.");
     }
 
     private static void ValidatePeriod(int? month, int? year)
     {
         if (month.HasValue && (month < 1 || month > 12))
-            throw new ArgumentException(
+            throw new ValidationException(
                 "Month must be between 1 and 12.");
 
         if (year.HasValue && (year < 1 || year > 9999))
-            throw new ArgumentException(
+            throw new ValidationException(
                 "Year must be between 1 and 9999.");
     }
 

@@ -1,6 +1,7 @@
 ﻿
 using ExpenseTracker.Application.DTOs.Common;
 using ExpenseTracker.Application.DTOs.Transactions;
+using ExpenseTracker.Application.Exceptions;
 using ExpenseTracker.Application.Interfaces.Repositories;
 using ExpenseTracker.Application.Interfaces.Services;
 using ExpenseTracker.Domain.Entities;
@@ -31,16 +32,16 @@ public class TransactionService : ITransactionService
         CancellationToken cancellationToken = default)
     {
         if (page < 1)
-            throw new ArgumentException("Page must be greater than zero.");
+            throw new ValidationException("Page must be greater than zero.");
 
         if (pageSize < 1 || pageSize > 100)
-            throw new ArgumentException(
+            throw new ValidationException(
                 "Page size must be between 1 and 100.");
 
         if (fromDate.HasValue && toDate.HasValue &&
             fromDate.Value > toDate.Value)
         {
-            throw new ArgumentException(
+            throw new ValidationException(
                 "From date cannot be later than to date.");
         }
 
@@ -85,10 +86,10 @@ public class TransactionService : ITransactionService
             cancellationToken);
 
         if (category is null)
-            throw new InvalidOperationException("Category not found.");
+            throw new NotFoundException("Category not found.");
 
         if (category.Type != dto.Type)
-            throw new InvalidOperationException(
+            throw new ValidationException(
                 "Transaction type must match category type.");
 
         var transaction = new Transaction
@@ -174,14 +175,14 @@ public class TransactionService : ITransactionService
         string? description)
     {
         if (amount <= 0)
-            throw new ArgumentException(
+            throw new ValidationException(
                 "Transaction amount must be greater than zero.");
 
         if (!Enum.IsDefined(type))
-            throw new ArgumentException("Invalid transaction type.");
+            throw new ValidationException("Invalid transaction type.");
 
         if (description?.Length > 250)
-            throw new ArgumentException(
+            throw new ValidationException(
                 "Description cannot exceed 250 characters.");
     }
 
@@ -206,10 +207,10 @@ public class TransactionService : ITransactionService
      CancellationToken cancellationToken = default)
     {
         if (month is < 1 or > 12)
-            throw new ArgumentException("Month must be between 1 and 12.");
+            throw new ValidationException("Month must be between 1 and 12.");
 
         if (year is < 1 or > 9999)
-            throw new ArgumentException("Year must be between 1 and 9999.");
+            throw new ValidationException("Year must be between 1 and 9999.");
 
         var totals = await _transactionRepository.GetMonthlyTotalsAsync(
             month,
