@@ -274,6 +274,14 @@ ServiceFabricBackup/
 *.ldf
 *.ndf
 
+# Frontend
+frontend/node_modules/
+frontend/dist/
+
+# Local environment files
+frontend/.env
+frontend/.env.local
+
 # Business Intelligence projects
 *.rdl.data
 *.bim.layout

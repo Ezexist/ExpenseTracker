@@ -1,0 +1,15 @@
+h1 {
+    color: blue;
+    font-size: 32px;
+}
+
+h2 {
+    color: green;
+}
+
+button {
+    background-color: blue;
+    color: white;
+    font-size: 18px;
+    border-radius: 8px;
+}
