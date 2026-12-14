@@ -2,22 +2,30 @@ import "./App.css";
 function App() {
     return (
         <div>
-            <h1>Expense Tracker</h1>
-            <div>
-                <h2>Add transaction</h2>
-                <input
-                    type="text"
-                    placeholder="Transcation Name"
-                />
-                <input
-                    type="number"
-                    placeholder="Transcation Amount"
-                />
-                <input
-                    type="date"
-                    placeholder="Transcation Date"
-                />
-                <button>Add Transaction</button>
+            <h1 className="app-title">Expense Tracker</h1>
+            <div className="transaction-form">
+                <h2 className="section-title">Add transaction</h2>
+                <div className="inputs-container">
+                    <input
+                        type="text"
+                        placeholder="Transaction  Name"
+                    />
+                    <input
+                        type="number"
+                        placeholder="Transaction  Amount"
+                    />
+                    <input
+                        type="date"
+                        placeholder="Transaction  Date"
+                    />
+                </div>
+                <button className="add-button">Add Transaction</button>
+            </div>
+
+            <div className="buttons-container">
+                <button className="add-button">Add</button>
+                <button className="remove-button">Remove</button>
+                <button className="cancel-button">Update</button>
             </div>
 
             <div>
