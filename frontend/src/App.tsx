@@ -1,5 +1,8 @@
 import "./App.css";
+import TransactionItem from "./TransactionItem"; 
+import { useState } from "react";
 function App() {
+    const [count, setCount] = useState(0);
     return (
         <div>
             <h1 className="app-title">Expense Tracker</h1>
@@ -27,13 +30,18 @@ function App() {
                 <button className="remove-button">Remove</button>
                 <button className="cancel-button">Update</button>
             </div>
-
+            <div>
+                <h2>Count : {count}</h2>
+                <button onClick={() => setCount(count + 1)}>
+                    Increase
+                </button>
+            </div>
             <div>
                 <h2>My transactions</h2>
                 <ul>
-                    <li>Grocories</li>
-                    <li>Salary</li>
-                    <li>Transport</li>
+                    <TransactionItem name="Grocery" amount={500} />
+                    <TransactionItem name="Salary" amount={2000} />
+                    <TransactionItem name="Transport" amount={300} />
                 </ul>
             </div>
         </div>
